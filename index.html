@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Ôn Tập Toán Tuần 11</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Banner bản quyền */
+        .copyright {
+            text-align: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            background-color: #e0f7fa;
+            padding: 5px 0;
+            border-radius: 8px;
+        }
+
+        .marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 10s linear infinite;
+            font-weight: bold;
+            color: #004d40; /* Xanh đậm */
+            font-size: 1.2em;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(100%, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Container chính */
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #00796b;
+            text-align: center;
+            border-bottom: 3px solid #b2dfdb;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .question-item {
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #00796b;
+            border-radius: 8px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .options label {
+            display: block;
+            padding: 8px 0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-radius: 4px;
+        }
+
+        .options label:hover {
+            background-color: #e0f2f1;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #00796b;
+        }
+
+        /* Nút */
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .controls button {
+            padding: 12px 25px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #submit-btn {
+            background-color: #4caf50; /* Xanh lá */
+            color: white;
+        }
+
+        #submit-btn:hover {
+            background-color: #43a047;
+            transform: scale(1.05);
+        }
+
+        #review-btn, #retry-btn {
+            background-color: #2196f3; /* Xanh dương */
+            color: white;
+            display: none;
+        }
+
+        #review-btn:hover, #retry-btn:hover {
+            background-color: #1e88e5;
+            transform: scale(1.05);
+        }
+
+        .hint-button {
+            background-color: #ffc107; /* Vàng */
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            float: right;
+        }
+
+        .hint-button:hover {
+            background-color: #ffb300;
+        }
+
+        .hint-text {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #fff9c4;
+            border-left: 3px solid #ffeb3b;
+            border-radius: 4px;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Khu vực kết quả */
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #00796b;
+            border-radius: 10px;
+            background-color: #e0f2f1;
+            display: none;
+        }
+
+        #results h2 {
+            color: #004d40;
+            text-align: center;
+        }
+
+        .summary p {
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .summary span {
+            font-weight: bold;
+        }
+
+        .conclusion {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #ffdddd;
+            border-left: 5px solid #f44336;
+            color: #b71c1c;
+            font-weight: bold;
+            display: none;
+            border-radius: 5px;
+        }
+
+        /* Hiển thị kết quả làm bài */
+        .correct-answer {
+            background-color: #c8e6c9 !important; /* Màu xanh cho đáp án đúng */
+            border-left-color: #4caf50 !important;
+        }
+
+        .incorrect-answer {
+            background-color: #ffcdd2 !important; /* Màu đỏ cho câu trả lời sai */
+            border-left-color: #f44336 !important;
+        }
+
+        .incorrect-selected label {
+            color: #f44336; /* Màu đỏ cho lựa chọn sai của học sinh */
+            font-weight: bold;
+        }
+
+        .correct-option label {
+            color: #4caf50; /* Màu xanh cho đáp án đúng */
+            font-weight: bold;
+        }
+
+        .review-mode input[type="radio"] {
+            pointer-events: none; /* Không cho click khi đang ở chế độ xem lại */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="copyright">
+        <div class="marquee">
+            Design by cô Thùy Vinh - Chúc các em học tốt và nhớ bài lâu!
+        </div>
+    </div>
+
+    <div class="quiz-container">
+        <h1>📚 Bài Ôn Tập Toán Tuần 11 📚</h1>
+        <p style="text-align: center; font-style: italic; color: #555;">(Phép Chia Có Dư, Chia Số Có Hai Chữ Số, Giảm Một Số Đi Một Số Lần)</p>
+
+        <form id="quiz-form">
+            </form>
+
+        <div class="controls">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp Bài</button>
+            <button type="button" id="review-btn" onclick="reviewQuiz()">Xem Lại Bài Đã Làm</button>
+            <button type="button" id="retry-btn" onclick="retryQuiz()">Làm Lại Bài</button>
+        </div>
+
+        <div id="results">
+            <h2>🎉 Kết Quả Làm Bài 🎉</h2>
+            <div class="summary">
+                <p>Tổng số câu hỏi: <span id="total-qs"></span></p>
+                <p style="color: green;">Số câu trả lời đúng: <span id="correct-count"></span></p>
+                <p style="color: red;">Số câu trả lời sai: <span id="incorrect-count"></span></p>
+            </div>
+            <div id="conclusion" class="conclusion">
+                <p>⚠️ **Lưu ý ôn tập:** Em cần xem lại kiến thức về</p>
+                <ul id="review-topics"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const allQuestions = [
+            // Dữ liệu câu hỏi được trích xuất từ file CT TUAN 11.doc
+            // Phần 1: TỰ HỌC TUẦN 11
+            {
+                text: "Số dư của phép chia $45 : 6$ là:",
+                options: ["3", "4", "5", "6"],
+                answer: "3",
+                topic: "Phép chia có dư (Số dư)"
+            },
+            {
+                text: "Trong một phép chia có dư, số chia là 6 thì **số dư bé nhất** có thể là:",
+                options: ["0", "1", "2", "3"],
+                answer: "1",
+                topic: "Phép chia có dư (Số dư bé nhất)"
+            },
+            {
+                text: "Trong các phép chia có dư với số chia là 7, **số dư lớn nhất** là:",
+                options: ["4", "5", "6", "7"],
+                answer: "6",
+                topic: "Phép chia có dư (Số dư lớn nhất)"
+            },
+            {
+                text: "Phép chia nào dưới đây có cùng số dư với phép chia $31 : 5$?",
+                options: ["$16 : 4$", "$19 : 3$", "$32 : 6$", "$24 : 2$"],
+                answer: "$19 : 3$",
+                hint: "Phép chia $31 : 5$ có thương là 6 và số dư là 1. Tìm phép chia có số dư là 1.",
+                topic: "Phép chia có dư (Tìm số dư tương đương)"
+            },
+            {
+                text: "40 là kết quả của phép tính nào dưới đây?",
+                options: ["$60 : 2$", "$60 : 3$", "$80 : 4$", "$80 : 2$"],
+                answer: "$80 : 2$",
+                topic: "Phép chia cơ bản"
+            },
+            {
+                text: "Kết quả của phép chia $64 : 2$ là:",
+                options: ["32", "23", "36", "26"],
+                answer: "32",
+                topic: "Phép chia số có hai chữ số cho số có một chữ số"
+            },
+            {
+                text: "Thương nào có giá trị lớn nhất?",
+                options: ["$48 : 4$", "$33 : 3$", "$86 : 2$", "$68 : 2$"],
+                answer: "$86 : 2$",
+                topic: "So sánh thương của các phép chia"
+            },
+            {
+                text: "Phép chia nào dưới đây là phép chia có dư?",
+                options: ["$48 : 6$", "$35 : 5$", "$24 : 8$", "$29 : 4$"],
+                answer: "$29 : 4$",
+                topic: "Phép chia có dư/chia hết"
+            },
+            {
+                text: "Bác Nam muốn rót hết 40 lít mật ong vừa thu hoạch được vào các can 7 lít. Vậy để rót hết số mật ong đó, bác Nam cần ít nhất mấy chiếc can?",
+                options: ["4 chiếc can", "5 chiếc can", "6 chiếc can", "7 chiếc can"],
+                answer: "6 chiếc can",
+                hint: "Lấy $40 : 7$. Cần số can bằng thương cộng thêm 1 can để chứa phần mật ong còn dư.",
+                topic: "Bài toán thực tế về phép chia có dư"
+            },
+            {
+                text: "Nhà Trang nuôi 69 con thỏ và nhốt đều số thỏ vào 3 chuồng. Hỏi mỗi chuồng có bao nhiêu con thỏ?",
+                options: ["23 con", "24 con", "25 con", "26 con"],
+                answer: "23 con",
+                topic: "Bài toán chia đều (Phép chia)"
+            },
+            // BÀI 26: CHIA SỐ CÓ HAI CHỮ SỐ VỚI SỐ CÓ MỘT CHỮ SỐ
+            // 1. NHẬN BIẾT
+            {
+                text: "$36$ chia $6$ được ..?..",
+                options: ["5", "6", "7", "8"],
+                answer: "6",
+                topic: "Phép chia trong bảng cửu chương"
+            },
+            {
+                text: "Phép chia nào sau đây có kết quả bằng 13?",
+                options: ["$39 : 3$", "$48 : 4$", "$48 : 2$", "$63 : 3$"],
+                answer: "$39 : 3$",
+                topic: "Phép chia số có hai chữ số"
+            },
+            {
+                text: "Số $x$ thoả mãn $3 \times x = 51$ là:",
+                options: ["17", "15", "27", "5"],
+                answer: "17",
+                hint: "Tìm $x$ bằng cách lấy $51 : 3$.",
+                topic: "Tìm thành phần chưa biết của phép nhân (Phép chia ngược)"
+            },
+            {
+                text: "Trong các phép chia dưới đây, phép chia nào có số dư lớn nhất?",
+                options: ["$47 : 4$", "$99 : 7$", "$79 : 5$", "$48 : 6$"],
+                answer: "$79 : 5$",
+                hint: "$47:4$ dư 3; $99:7$ dư 1; $79:5$ dư 4; $48:6$ dư 0. So sánh các số dư này.",
+                topic: "So sánh số dư"
+            },
+            {
+                text: "Bà đi chợ mua 22 cái bánh về chia đều cho 2 anh em Hiếu. Hỏi 2 anh em Hiếu mỗi người được chia mấy cái bánh?",
+                options: ["13 cái bánh", "11 cái bánh", "12 cái bánh", "10 cái bánh"],
+                answer: "11 cái bánh",
+                topic: "Bài toán chia đều (Phép chia)"
+            },
+            {
+                text: "Kết quả của phép chia $28$ cho $2$ là?",
+                options: ["13", "14", "15", "11"],
+                answer: "14",
+                topic: "Phép chia số có hai chữ số"
+            },
+            {
+                text: "Kết quả của phép chia có số bị chia là 88, số chia là 8 là?",
+                options: ["11", "10", "9", "8"],
+                answer: "11",
+                topic: "Phép chia số có hai chữ số"
+            },
+            // 2. THÔNG HIỂU
+            {
+                text: "Nam và Yến cùng thực hiện phép tính $24 : 2$. Nam ra kết quả là 21, Yến ra kết quả là 12. Hỏi bạn nào thực hiện đúng?",
+                options: ["Cả hai bạn", "Không bạn nào", "Bạn Nam", "Bạn Yến"],
+                answer: "Bạn Yến",
+                topic: "Phép chia số có hai chữ số (Thực hiện phép tính)"
+            },
+            {
+                text: "Chọn đáp án thích hợp: $57 : 4 = ..?..$",
+                options: ["$= 14 \\text{ (dư 1)}$", "$= 14 \\text{ (dư 3)}$", "$= 14$", "$= 14 \\text{ (dư 2)}$"],
+                answer: "$= 14 \\text{ (dư 1)}$",
+                topic: "Phép chia có dư"
+            },
+            {
+                text: "Minh nghĩ ra một số, nếu lấy số đó nhân với 3 thì được kết quả là 36. Số Minh nghĩ ra là ..?.",
+                options: ["12", "11", "10", "9"],
+                answer: "12",
+                hint: "Tìm số bằng cách lấy $36 : 3$.",
+                topic: "Tìm số bị chia (Phép chia ngược)"
+            },
+            {
+                text: "Trong phép chia $68 : 3$, thương gấp mấy lần số dư?",
+                options: ["10", "0", "11", "22"],
+                answer: "11",
+                hint: "Thực hiện phép chia $68 : 3$ để tìm thương và số dư. Sau đó lấy Thương chia cho Số dư.",
+                topic: "Quan hệ giữa Thương và Số dư"
+            },
+            {
+                text: "Cho phép chia “$82 : 4$”. Hỏi trong phép chia trên thương gấp mấy lần số dư?",
+                options: ["1 lần", "10 lần", "4 lần", "2 lần"],
+                answer: "10 lần",
+                hint: "Phép chia $82 : 4$ có thương là 20 và số dư là 2. Lấy $20 : 2$.",
+                topic: "Quan hệ giữa Thương và Số dư"
+            },
+            {
+                text: "Cho phép chia “$49 : 4$”. Nhận xét nào sau đây là đúng?",
+                options: ["Số dư của phép chia đã cho là số nhỏ hơn 2.", "Số dư của phép chia đã cho là số lớn hơn 2.", "Số dư của phép chia đã cho là số bằng 2", "Phép chia đã cho là phép chia hết"],
+                answer: "Số dư của phép chia đã cho là số nhỏ hơn 2.",
+                hint: "Phép chia $49 : 4$ có thương là 12, số dư là 1.",
+                topic: "Tính chất của số dư"
+            },
+            // 3. VẬN DỤNG
+            {
+                text: "Một số chia cho 7 thì được thương bằng 9. Biết phép chia của số đó cho 7 là phép chia hết. Lấy số đó chia cho 5 thì có số dư là ..?..",
+                options: ["5", "3", "7", "9"],
+                answer: "3",
+                hint: "Số cần tìm là $9 \times 7 = 63$. Lấy $63 : 5$ để tìm số dư.",
+                topic: "Bài toán ngược về phép chia có dư"
+            },
+            {
+                text: "Có 48 chiếc kẹo chia đều cho 4 bạn. Sau đó mẹ Lan cho mỗi bạn thêm 3 chiếc kẹo nữa. Hỏi mỗi bạn được tổng bao nhiêu chiếc kẹo?",
+                options: ["16 chiếc kẹo", "12 chiếc kẹo", "15 chiếc kẹo", "10 chiếc kẹo"],
+                answer: "15 chiếc kẹo",
+                hint: "Số kẹo ban đầu mỗi bạn có: $48 : 4 = 12$ kẹo. Tổng số kẹo: $12 + 3 = 15$ kẹo.",
+                topic: "Bài toán thực tế kết hợp phép chia và phép cộng"
+            },
+            {
+                text: "Khi chia **số lớn nhất có hai chữ số** cho 8 thì ta được thương là ..?.. và số dư là 3",
+                options: ["11", "12", "10", "9"],
+                answer: "12",
+                hint: "Số lớn nhất có hai chữ số là 99. Số bị chia là 99. $99 : 8$ bằng bao nhiêu?",
+                topic: "Bài toán ngược về phép chia có dư (Số lớn nhất có 2 chữ số)"
+            },
+            // 4. VẬN DỤNG CAO
+            {
+                text: "Nếu lấy **số liền trước của số lớn nhất có hai chữ số** chia 5 thì được thương và số dư lần lượt là?",
+                options: ["18 và 3", "15 và 3", "19 và 3", "19 và 2"],
+                answer: "19 và 3",
+                hint: "Số lớn nhất có hai chữ số là 99. Số liền trước là 98. Lấy $98 : 5$.",
+                topic: "Bài toán phép chia (Số liền trước, số lớn nhất)"
+            },
+            // BÀI 27: GIẢM MỘT SỐ ĐI MỘT SỐ LẦN
+            // 1. NHẬN BIẾT
+            {
+                text: "$21\text{cm}$ được **giảm đi 3 lần** thì có giá trị là:",
+                options: ["$9\text{cm}$", "$6\text{cm}$", "$8\text{cm}$", "$7\text{cm}$"],
+                answer: "$7\text{cm}$",
+                topic: "Giảm một số đi một số lần"
+            },
+            {
+                text: "**Giảm đi một nửa** của 24 là bao nhiêu?",
+                options: ["48", "12", "24", "18"],
+                answer: "12",
+                hint: "Giảm đi một nửa có nghĩa là giảm đi 2 lần.",
+                topic: "Giảm một số đi một số lần (Một nửa)"
+            },
+            {
+                text: "Giảm 96 đi 3 lần ta được số ..?..",
+                options: ["22", "30", "23", "32"],
+                answer: "32",
+                topic: "Giảm một số đi một số lần (Thực hiện phép tính)"
+            },
+            {
+                text: "72 giảm đi 2 lần thì được số ..?..",
+                options: ["36", "32", "26", "16"],
+                answer: "36",
+                topic: "Giảm một số đi một số lần (Thực hiện phép tính)"
+            },
+            // 2. THÔNG HIỂU
+            {
+                text: "Nhà Linh có 6 con chó. Nếu số chó **giảm đi 3 lần** thì bằng số mèo trong nhà đang nuôi. Vậy nhà Linh có số mèo là ..?.. con",
+                options: ["1", "2", "3", "4"],
+                answer: "2",
+                hint: "Số mèo là $6 : 3 = 2$ con.",
+                topic: "Bài toán thực tế về giảm một số đi một số lần"
+            },
+            {
+                text: "Cho $a = 25$. Giảm $a$ đi 5 lần ta được $a = ..?.$",
+                options: ["5", "8", "13", "40"],
+                answer: "5",
+                topic: "Giảm một số đi một số lần (Thực hiện phép tính)"
+            },
+            {
+                text: "Mẹ có 63 quả trứng. Sau khi đem bán thì số trứng còn lại **giảm đi 3 lần**. Hỏi sau khi bán mẹ còn lại bao nhiêu quả trứng?",
+                options: ["21 quả", "60 quả", "30 quả", "28 quả"],
+                answer: "21 quả",
+                topic: "Bài toán thực tế về giảm một số đi một số lần"
+            },
+            {
+                text: "Mai gấp được 18 ngôi sao. Giảm số ngôi sao mà Mai gấp được đi 2 lần thì được số ngôi sao mà Hoa gấp được. Hỏi Hoa gấp được bao nhiêu ngôi sao?",
+                options: ["9 ngôi sao", "10 ngôi sao", "11 ngôi sao", "12 ngôi sao"],
+                answer: "9 ngôi sao",
+                topic: "Bài toán thực tế về giảm một số đi một số lần"
+            },
+            {
+                text: "Giảm 63 đi 3 lần rồi **thêm 65 đơn vị**. Ta được số ..?..",
+                options: ["21", "80", "86", "84"],
+                answer: "86",
+                hint: "Tính: $(63 : 3) + 65$.",
+                topic: "Bài toán hai phép tính (Giảm lần và cộng)"
+            },
+            {
+                text: "Giảm 60 đi 2 lần rồi **gấp số vừa thu được lên 2 lần** ta được số ..?..",
+                options: ["60", "30", "20", "40"],
+                answer: "60",
+                hint: "Tính: $(60 : 2) \times 2$.",
+                topic: "Bài toán hai phép tính (Giảm lần và gấp lần)"
+            },
+            {
+                text: "Giảm **số lớn nhất có hai chữ số** 3 lần ta được số ..?..",
+                options: ["11", "33", "22", "10"],
+                answer: "33",
+                hint: "Số lớn nhất có hai chữ số là 99. Tính $99 : 3$.",
+                topic: "Giảm một số đi một số lần (Số lớn nhất có 2 chữ số)"
+            },
+            {
+                text: "Giảm $2\text{m}6\text{dm}$ đi 2 lần thì ta được ..?.. $\text{dm}$",
+                options: ["$13\text{m}$", "$31\text{dm}$", "$13\text{dm}$", "$31\text{dm}$"],
+                answer: "$13\text{dm}$",
+                hint: "Đổi $2\text{m}6\text{dm} = 26\text{dm}$. Tính $26 : 2$.",
+                topic: "Giảm một số đi một số lần (Đổi đơn vị đo)"
+            },
+            // 3. VẬN DỤNG
+            {
+                text: "Một sợi dây dài $15\text{m}$. Sau khi đem cắt thì độ dài sợi dây **còn lại giảm đi 5 lần**. Vậy sợi dây còn lại ..?.. $\text{m}$",
+                options: ["1", "3", "5", "10"],
+                answer: "3",
+                hint: "Sợi dây còn lại: $15 : 5 = 3\text{m}$.",
+                topic: "Bài toán thực tế về giảm một số đi một số lần"
+            },
+            {
+                text: "Một cửa hàng buổi sáng bán được 66 lít dầu, số lít dầu bán được trong buổi chiều **giảm đi 3 lần** so với buổi sáng. Hỏi buổi chiều cửa hàng đó bán được bao nhiêu lít dầu?",
+                options: ["33", "11", "22", "10"],
+                answer: "22",
+                topic: "Bài toán thực tế về giảm một số đi một số lần"
+            },
+            {
+                text: "Giảm 50 đi 5 lần rồi **thêm 13 đơn vị** thì được số ..?..",
+                options: ["10", "13", "23", "33"],
+                answer: "23",
+                hint: "Tính: $(50 : 5) + 13$.",
+                topic: "Bài toán hai phép tính (Giảm lần và cộng)"
+            },
+            {
+                text: "Giảm 66 đi 3 lần rồi **giảm đi 2 lần** ta được số?",
+                options: ["33", "22", "10", "11"],
+                answer: "11",
+                hint: "Tính: $(66 : 3) : 2$.",
+                topic: "Bài toán hai phép tính (Giảm lần liên tiếp)"
+            },
+            // 4. VẬN DỤNG CAO
+            {
+                text: "Hoa có 30 ngôi sao màu vàng và một số ngôi sao màu xanh. Nếu **giảm số ngôi sao màu vàng đi 3 lần** thì ta được số ngôi sao màu xanh. Vậy Hoa có tất cả ..?.. ngôi sao màu vàng và màu xanh.",
+                options: ["10", "20", "30", "50"],
+                answer: "40",
+                hint: "Số ngôi sao xanh là $30 : 3 = 10$. Tổng số ngôi sao là $30 + 10 = 40$.",
+                topic: "Bài toán tổng hợp (Giảm lần và tổng)"
+            },
+            {
+                text: "Lớp 6A và lớp 6B quyên góp được 99 quyển sách. Nếu **giảm số sách lớp 6A và lớp 6B quyên góp được đi 3 lần** thì bằng số sách lớp 6C quyên góp được. Tổng số sách của ba lớp 6A, 6B, 6C quyên góp được nhiều hơn số sách lớp 6D quyên góp được là 87 quyển. Hỏi lớp 6D quyên góp được bao nhiêu quyển sách?",
+                options: ["45 quyển sách", "30 quyển sách", "36 quyển sách", "33 quyển sách"],
+                answer: "45 quyển sách",
+                hint: "1. Sách lớp 6C: $99 : 3 = 33$ quyển. 2. Tổng sách 3 lớp: $99 + 33 = 132$ quyển. 3. Sách lớp 6D: $132 - 87 = 45$ quyển.",
+                topic: "Bài toán tổng hợp phức tạp (Giảm lần và hiệu)"
+            }
+        ];
+
+        let currentQuestions = [];
+        let userAnswers = {};
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function loadQuiz() {
+            // Sao chép và xáo trộn câu hỏi
+            currentQuestions = [...allQuestions];
+            shuffleArray(currentQuestions);
+
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.innerHTML = '';
+            userAnswers = {};
+
+            currentQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-item';
+                questionDiv.dataset.index = index; // Dùng để xác định câu hỏi
+                
+                let html = `
+                    <div class="question-text">
+                        Câu ${index + 1}. ${q.text}
+                        <button type="button" class="hint-button" onclick="toggleHint(${index})">Gợi ý</button>
+                    </div>
+                    <div class="options">
+                `;
+
+                // Xáo trộn đáp án
+                let optionsWithAnswers = q.options.map(opt => ({ text: opt, isCorrect: opt === q.answer }));
+                let optionLabels = optionsWithAnswers.map(o => o.text);
+                
+                // Vì đáp án đã được trích xuất là text, ta không cần xáo trộn lại đáp án mà dùng chính options đã có
+                
+                optionLabels.forEach((optionText, optIndex) => {
+                    // Dùng A, B, C, D cho các lựa chọn
+                    const choiceLetter = String.fromCharCode(65 + optIndex); 
+                    const optionId = `q${index}-opt${optIndex}`;
+                    html += `
+                        <label for="${optionId}">
+                            <input type="radio" id="${optionId}" name="question${index}" value="${optionText}">
+                            ${choiceLetter}. ${optionText}
+                        </label>
+                    `;
+                });
+
+                html += `
+                    </div>
+                    ${q.hint ? `<div id="hint-${index}" class="hint-text">${q.hint}</div>` : ''}
+                `;
+                
+                questionDiv.innerHTML = html;
+                quizForm.appendChild(questionDiv);
+            });
+
+            document.getElementById('submit-btn').style.display = 'block';
+            document.getElementById('review-btn').style.display = 'none';
+            document.getElementById('retry-btn').style.display = 'none';
+            document.getElementById('results').style.display = 'none';
+            quizForm.classList.remove('review-mode');
+        }
+
+        function toggleHint(index) {
+            const hintElement = document.getElementById(`hint-${index}`);
+            if (hintElement) {
+                hintElement.style.display = hintElement.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let incorrectTopics = new Set();
+            userAnswers = {};
+
+            currentQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const questionItem = document.querySelector(`.question-item[data-index="${index}"]`);
+                
+                // Lưu câu trả lời của học sinh
+                userAnswers[index] = selectedOption ? selectedOption.value : null;
+
+                // Xóa các class đánh dấu cũ
+                questionItem.classList.remove('correct-answer', 'incorrect-answer');
+
+                // Kiểm tra và đánh dấu
+                if (selectedOption) {
+                    if (selectedOption.value === q.answer) {
+                        correctCount++;
+                        questionItem.classList.add('correct-answer');
+                    } else {
+                        incorrectCount++;
+                        questionItem.classList.add('incorrect-answer');
+                        incorrectTopics.add(q.topic);
+                    }
+                } else {
+                    // Nếu không trả lời, vẫn tính là sai
+                    incorrectCount++;
+                    questionItem.classList.add('incorrect-answer');
+                    incorrectTopics.add(q.topic);
+                }
+
+                // Vô hiệu hóa input sau khi nộp bài
+                document.querySelectorAll(`input[name="question${index}"]`).forEach(input => input.disabled = true);
+                
+                // Ẩn nút gợi ý
+                const hintButton = questionItem.querySelector('.hint-button');
+                if(hintButton) hintButton.style.display = 'none';
+                const hintText = questionItem.querySelector('.hint-text');
+                if(hintText) hintText.style.display = 'none';
+            });
+
+            // Cập nhật kết quả
+            document.getElementById('total-qs').textContent = currentQuestions.length;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('incorrect-count').textContent = incorrectCount;
+            document.getElementById('results').style.display = 'block';
+
+            // Xử lý kết luận
+            const conclusionDiv = document.getElementById('conclusion');
+            const reviewTopicsList = document.getElementById('review-topics');
+            reviewTopicsList.innerHTML = '';
+
+            if (incorrectTopics.size > 0) {
+                conclusionDiv.style.display = 'block';
+                incorrectTopics.forEach(topic => {
+                    const li = document.createElement('li');
+                    li.textContent = topic;
+                    reviewTopicsList.appendChild(li);
+                });
+            } else {
+                conclusionDiv.style.display = 'none';
+            }
+
+            // Hiển thị nút
+            document.getElementById('submit-btn').style.display = 'none';
+            document.getElementById('review-btn').style.display = 'block';
+            document.getElementById('retry-btn').style.display = 'block';
+            window.scrollTo({ top: document.getElementById('results').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        function reviewQuiz() {
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.classList.add('review-mode');
+
+            currentQuestions.forEach((q, index) => {
+                const questionItem = document.querySelector(`.question-item[data-index="${index}"]`);
+                questionItem.classList.remove('incorrect-answer', 'correct-answer'); // Bỏ màu nền chung
+
+                // Đánh dấu đáp án đúng/sai
+                document.querySelectorAll(`input[name="question${index}"]`).forEach(input => {
+                    const label = input.closest('label');
+                    label.classList.remove('incorrect-selected', 'correct-option');
+                    
+                    if (input.value === q.answer) {
+                        // Đáp án đúng (Màu xanh)
+                        label.closest('.question-item').classList.add('correct-answer'); // Màu nền xanh
+                        label.classList.add('correct-option'); // Chữ xanh đậm
+                    } else if (input.value === userAnswers[index]) {
+                        // Lựa chọn của học sinh (nếu sai) (Màu đỏ)
+                        label.closest('.question-item').classList.add('incorrect-answer'); // Màu nền đỏ
+                        label.classList.add('incorrect-selected'); // Chữ đỏ đậm
+                    }
+
+                    // Tắt hết radio (chỉ để hiển thị kết quả)
+                    input.checked = (input.value === userAnswers[index]);
+                });
+
+                // Hiển thị lại nút gợi ý nếu có
+                const hintButton = questionItem.querySelector('.hint-button');
+                if(hintButton) hintButton.style.display = 'block';
+            });
+
+            document.getElementById('review-btn').style.display = 'none';
+        }
+
+        function retryQuiz() {
+            // Tải lại bài quiz với các câu hỏi đã xáo trộn
+            loadQuiz();
+        }
+
+        // Khởi tạo bài trắc nghiệm khi trang tải xong
+        document.addEventListener('DOMContentLoaded', loadQuiz);
+    </script>
+
+</body>
+</html>
